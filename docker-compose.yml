@@ -8,8 +8,8 @@ services:
       - db
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=db;Database={DB_NAME};User Id=sa;Password=${SA_PASSWORD};
-
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Server=db;Database=${DB_NAME};User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;
 
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -21,5 +21,6 @@ services:
       - "1433:1433"
     volumes:
       - sql_data:/var/opt/mssql
+
 volumes:
-    sql_data:
+  sql_data:
